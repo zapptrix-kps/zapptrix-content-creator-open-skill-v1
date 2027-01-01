@@ -1,0 +1,3 @@
+// "Video rNN.mp4" becomes the next free number: r01, r02, r03... Nothing is ever overwritten.
+import fs from "node:fs"; import path from "node:path";
+export function nextFree(out) { if (!/ rNN(\.\w+)$/.test(out)) return out; const dir = path.dirname(path.resolve(out)), base = path.basename(out), used = fs.existsSync(dir) ? fs.readdirSync(dir) : [], esc = base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace("rNN", "r(\\d+)"), top = Math.max(0, ...used.map((f) => +(f.match(new RegExp(`^${esc}$`, "i"))?.[1] ?? 0))); fs.mkdirSync(dir, { recursive: true }); return path.join(path.dirname(out), base.replace("rNN", `r${String(top + 1).padStart(2, "0")}`)); }

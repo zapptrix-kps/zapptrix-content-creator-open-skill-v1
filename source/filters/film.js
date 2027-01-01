@@ -1,0 +1,26 @@
+// F09 Film: grain, faded colour, light leaks, dust and a soft red glow around bright spots. Set frame to make it move.
+import { hex, c01, ss, rnd, noise, lum, unit, curve, glowMap } from "./util.js";
+export const FILM = {
+  "Warm print":      { colour: "full", grain: 0.35, fade: 0.3, warmth: 0.4, colourful: 1.05, contrast: 0.05, light: 0.02, glow: 0.3, leak: 0, leakColour: "#ff7a2e", dust: 0.1, edge: 0.3 },
+  "Cool print":      { colour: "full", grain: 0.3, fade: 0.35, warmth: -0.4, colourful: 0.85, contrast: 0.05, light: 0.02, glow: 0.15, leak: 0, leakColour: "#ff7a2e", dust: 0.05, edge: 0.3 },
+  "Black and white": { colour: "none", grain: 0.6, fade: 0.1, warmth: 0.06, colourful: 1, contrast: 0.45, light: 0, glow: 0.2, leak: 0, leakColour: "#ffffff", dust: 0.25, edge: 0.4 },
+  "Light leak":      { colour: "full", grain: 0.35, fade: 0.25, warmth: 0.25, colourful: 1.05, contrast: 0.05, light: 0, glow: 0.35, leak: 0.85, leakColour: "#ff6a26", dust: 0.15, edge: 0.2 },
+  "Faded Roll":      { colour: "full", grain: 0.8, fade: 0.75, warmth: 0.15, colourful: 0.6, contrast: -0.1, light: 0.02, glow: 0.2, leak: 0.35, leakColour: "#e0457a", dust: 0.6, edge: 0.45 },
+  Cinema:            { colour: "full", grain: 0.25, fade: 0.12, warmth: 0.05, colourful: 1.1, contrast: 0.3, light: -0.01, glow: 0.7, leak: 0, leakColour: "#ff7a2e", dust: 0, edge: 0.5 },
+  "Home movie":      { colour: "full", grain: 0.65, fade: 0.4, warmth: 0.65, colourful: 0.9, contrast: 0.15, light: 0.02, glow: 0.4, leak: 0.4, leakColour: "#ffae3b", dust: 0.85, edge: 0.75 },
+};
+export function film(src, o, out) {
+  const { data, width: W, height: H } = src, D = out.data, px = unit(src, o), adj = curve(o), f = o.frame || 0, glow = o.glow > 0 ? glowMap(src, 9 * px, (l) => ss(0.62, 1, l)) : null, gc = [0, 0, 0], L = hex(o.leakColour).map((v) => v / 255), mono = o.colour === "none", w = o.warmth, g1 = Math.max(1, 1.7 * px), g2 = Math.max(1, 3.4 * px), cine = o.glow > 0.6, tick = Math.floor(f / 2);
+  const M = new Float32Array(W * H); // dust and hairs, light or dark
+  const bits = Math.round(o.dust * 46); for (let k = 0; k < bits; k++) { const s = tick * 97 + k * 13 + 5, X = rnd(s, 1) * W, Y = rnd(s, 2) * H, light = rnd(s, 3) > 0.35 ? 1 : -1, hair = rnd(s, 4) > 0.84; const put = (x, y, r) => { for (let b = Math.floor(y - r - 1); b <= y + r + 1; b++) for (let a = Math.floor(x - r - 1); a <= x + r + 1; a++) if (a >= 0 && b >= 0 && a < W && b < H) { const v = c01(r - Math.hypot(a - x, b - y) + 0.5) * light; if (Math.abs(v) > Math.abs(M[b * W + a])) M[b * W + a] = v; } }; if (hair) { let a = rnd(s, 5) * 6.28, x = X, y = Y; const turn = (rnd(s, 6) - 0.5) * 0.09, len = 40 + rnd(s, 7) * 90; for (let e = 0; e < len; e++) { put(x, y, 0.8 * px); x += Math.cos(a) * px * 1.1; y += Math.sin(a) * px * 1.1; a += turn; } } else { const r = (0.7 + rnd(s, 5) * rnd(s, 6) * 3.6) * px; put(X, Y, r); if (rnd(s, 8) > 0.5) put(X + r, Y + r * 0.4, r * 0.7); } }
+  const scratch = o.dust > 0.5 && rnd(tick, 77) > 0.35 ? rnd(tick >> 1, 78) * W : -99, drift = Math.sin(f * 0.045) * 0.06, flick = f ? 1 + (rnd(f, 9) - 0.5) * 0.05 * o.dust : 1, c = [0, 0, 0];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const p = y * W + x, i = p * 4, u = x / W, v = y / H; c[0] = data[i] / 255; c[1] = data[i + 1] / 255; c[2] = data[i + 2] / 255; let l = lum(c[0], c[1], c[2]); if (mono) c[0] = c[1] = c[2] = l; else for (let h = 0; h < 3; h++) c[h] = l + (c[h] - l) * o.colourful;
+    for (let h = 0; h < 3; h++) c[h] = adj(c[h]); c[0] *= 1 + w * 0.13; c[1] *= 1 + w * 0.03; c[2] *= 1 - w * 0.2; if (w < 0) { c[2] = c[2] + (1 - c[2]) * -w * 0.07; c[0] *= 1 + w * 0.06; }
+    if (glow) { glow(x, y, gc); const e = lum(gc[0], gc[1], gc[2]) * o.glow; if (cine && !mono) { c[0] += e * 0.42; c[1] += e * 0.13; c[2] += e * 0.07; } else for (let h = 0; h < 3; h++) c[h] += (mono ? e : gc[h] * o.glow) * 0.28; }
+    if (o.fade > 0) { const q = [0.17, 0.14, w < 0 ? 0.24 : 0.15]; for (let h = 0; h < 3; h++) c[h] = q[mono ? 1 : h] * o.fade + c[h] * (1 - q[mono ? 1 : h] * o.fade - 0.06 * o.fade); }
+    if (o.leak > 0) { const n = noise(v * 2.2 + 3, 8 + f * 0.02), a = ss(0.34 + n * 0.3 + drift, 0, u) * (0.5 + 0.7 * noise(v * 3 + 9, 4)), b = ss(0.62, 1.05 + drift, u * 0.5 + (1 - v) * 0.55) * 0.55, e = c01((a + b) * o.leak); for (let h = 0; h < 3; h++) { const t = L[h] + (1 - L[h]) * ss(0.7, 1.2, e * 1.5) * 0.7; const s = 1 - (1 - c01(c[h])) * (1 - t * e * 0.92); c[h] = s + (t - s) * e * 0.72; } }
+    l = c01(lum(c[0], c[1], c[2])); const amp = o.grain * 0.34 * (0.35 + 1.3 * Math.sqrt(l * (1 - l) + 0.02)), gn = (noise(x / g1 + f * 71, y / g1 + f * 29) - 0.5) * 0.75 + (noise(x / g2 + 40 + f * 31, y / g2 + f * 67) - 0.5) * 0.45, vig = (1 - o.edge * 0.55 * ss(0.3, 1.05, Math.hypot((u - 0.5) * 1.25, (v - 0.5) * 1.25) * 1.25)) * flick, sc = scratch > 0 ? c01(1.2 * px - Math.abs(x - scratch - Math.sin(v * 5) * 2 * px)) * 0.35 * noise(v * 14, tick) : 0;
+    for (let h = 0; h < 3; h++) { const tone = mono ? 0 : (noise(x / g1 + h * 19 + f * 13, y / g1 + 7 + f * 23) - 0.5) * 0.3; let q = c[h] * vig + (gn + tone) * amp; const m = M[p]; if (m > 0) q += (0.94 - q) * m * 0.85; else if (m < 0) q *= 1 + m * 0.8; D[i + h] = c01(q + sc) * 255; } D[i + 3] = data[i + 3];
+  } return out;
+}

@@ -1,0 +1,4 @@
+// Videos, pictures and subtitles are made on the user's own computer, never on a server. An agent that runs in the cloud must hand the command to the user.
+const SIGNS = { CLAUDE_CODE_REMOTE: "Claude in the cloud", CODESPACES: "GitHub Codespaces", GITPOD_WORKSPACE_ID: "Gitpod", GITHUB_ACTIONS: "GitHub Actions", REPL_ID: "Replit", COLAB_RELEASE_TAG: "Google Colab", KAGGLE_KERNEL_RUN_TYPE: "Kaggle", E2B_SANDBOX: "an E2B sandbox", AWS_LAMBDA_FUNCTION_NAME: "AWS Lambda", K_SERVICE: "Google Cloud Run", CI: "a build server" };
+export const where = () => { const k = Object.keys(SIGNS).find((n) => process.env[n] && !/^(0|false)$/i.test(process.env[n])); return k ? SIGNS[k] : null; };
+export function localOnly(what = "Rendering") { const k = where(); if (!k) return; console.error(`${what} runs only on the user's own computer, and this is ${k}.\nNothing was made. Put the files on the user's computer and let them run the same command there.`); process.exit(3); }
