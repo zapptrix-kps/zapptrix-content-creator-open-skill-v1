@@ -25,6 +25,8 @@ Everything in the gallery, with the names to use in code. Made from the gallery'
 | C10 | Category Chips | Three topic pills, one active at a time. | surface, ink | *Option 1* `option1` "All"; *Option 2* `option2` "Recipes"; *Option 3* `option3` "Gear" |
 | C11 | Nav Bar | An app tab bar with a marker that travels. | primary, surface | none |
 | C12 | Avatar Stack | A crowd arriving, with a rising count. | surface | `count` 10 to 99999 (1248); `note` "watching now" |
+| C122 | Search Bar | A question typed into a search box, with suggestions. | primary, accent, surface | *Search* `query` "how to edit"; `suggestions` "how to edit a reel, how to edit on a phone, how to edit faster" |
+| C123 | File Upload | A file dropped in, uploaded and ticked off. | primary, accent, ink, surface | *File name* `file` "pasta-reel.mp4"; *Size in MB* `megabytes` 1 to 999 (48); `hint` "Drop your file here"; *When done* `doneLabel` "Uploaded" |
 
 ## Buttons
 
@@ -65,6 +67,8 @@ Everything in the gallery, with the names to use in code. Made from the gallery'
 | C40 | Ring Summary | How the time was spent, as a ring. | primary, accent, lavender, surface, ink | `total` 1 to 999 (26); `unit` "hours"; *Part 1* `part1` "Filming"; *Part 2* `part2` "Editing"; *Part 3* `part3` "Planning" |
 | C41 | Habit Streak | A habit filling in day by day. | primary, surface, ink | `title` "15-day streak"; `month` "March"; `days` 1 to 28 (17) |
 | C114 | Calendar Card | A month with one date marked and named. For launches, deadlines and events. | primary, surface, ink | *Month* `month` "January" to "December" ("March"); `year` 2024 to 2035 (2027); *Marked day* `day` 1 to 31 (12); *Event* `note` "Launch night" |
+| C118 | Countdown | Time left, ticking down once a second. For launches and sales. | primary, ink, surface | `title` "Doors open in"; `days` 0 to 99 (2); `hours` 0 to 23 (14); `minutes` 0 to 59 (30); `seconds` 0 to 59 (5) |
+| C121 | End Card | The last seconds of a video: a follow and what comes next. | primary, accent, ink, surface | `name` "Maya Rao"; `handle` "@mayacooks"; `button` "Follow"; *After the tap* `pressedLabel` "Following"; *Small line* `nextLabel` "Next video"; *What is next* `next` "Fresh pasta without a machine"; `face` 0 to 3 (0); in a film also `photo`, your own picture, 92 x 92 |
 
 ## Layouts
 
@@ -81,6 +85,9 @@ Everything in the gallery, with the names to use in code. Made from the gallery'
 | C50 | Day Strip | A week with the current day moving. | primary, surface, ink | *First date* `firstDate` 1 to 27 (18) |
 | C94 | Animated Beam | Beams of light travelling between connected things. For showing how parts work together. | primary, accent, teal, lavender, pink, surface, ink | `direction` "in and out" / "in" / "both ways" ("in and out"); `sources` 1 to 4 (3); `curve` 0 to 1.6 (1); *Beam thickness* `thickness` 2 to 14 (5) |
 | C95 | Wavy Banner | A ribbon that waves across the frame with text running along it. | accent, ink | `text` "New episode every Friday"; *Wave height* `wave` 0 to 70 (34); *Ribbon* `thickness` 32 to 120 (64); *Text speed* `pace` 0.25 to 4 (1); `direction` "left" / "right" ("left") |
+| C117 | Comparison Table | This against that, with ticks and crosses. End each row with two values: yes, no or a short word. | primary, ink, surface | `title` "Which one wins?"; *First* `left` "Ours"; *Second* `right` "Others"; `rows` "Free yes no, Works offline yes no, No watermark yes no, Needs an account no yes" |
+| C119 | Before and After | A divider that sweeps across two pictures. | surface | `label1` "Before"; `label2` "After"; `picture1` "hills" / "night" / "cup" / "blocks" ("night"); `picture2` "hills" / "night" / "cup" / "blocks" ("hills"); in a film also `before` and `after`, your own pictures or clips, 288 x 216 |
+| C120 | Timeline | Dated steps down a line. Start each step with its date. | primary, ink, surface | `title` "How we got here"; *Steps* `data` "2023 First video, 2024 1000 followers, 2025 Own kitchen, 2026 The cookbook" |
 
 ## Data
 
@@ -161,6 +168,8 @@ piece("C78", t, { screen: ({ t }) => h(Clip, { src: clip("assets/videos/demo.mp4
 | C78 | iPhone Mockup | An iPhone. Say what is on its screen, or use your clip. | pink | *What is on the screen?* `screen`, a drawing (see above); `time` "9:41"; `date` "Tuesday 12 March"; `sender` "Maya Rao"; `message` "New video is live"; `picture` "hills" / "night" / "cup" / "blocks" ("hills") |
 | C79 | Android Mockup | An Android phone. Say what is on its screen, or use your clip. | accent, teal, blue | *What is on the screen?* `screen`, a drawing (see above); `picture` "hills" / "night" / "cup" / "blocks" ("night") |
 | C115 | MacBook Mockup | A MacBook that opens. Say what is on its screen, or use your clip. | lavender, primary | *What is on the screen?* `screen`, a drawing (see above); *Window title* `title` "Launch plan"; `time` "9:41"; *Wallpaper* `picture` "hills" / "night" / "cup" / "blocks" ("hills") |
+| C116 | AI Chat Window | A chat with an AI assistant. The answer streams in. | primary, ink, surface | `name` "Assistant"; *Question* `prompt` "Plan a reel about pasta"; *Answer* `reply` "Here is a simple plan. Open on the sauce, cook in three cuts, then end on the first bite." |
+| C124 | Code Editor | Code typed line by line, in colour. | surface | *File name* `file` "reel.js"; `code` "// Pick the best shot\nconst clips = load(\"pasta\");\nconst best = clips.sort(byLight);\n\nexport function reel() {\n  return cut(best, 15);\n}" |
 
 ## Overlays
 

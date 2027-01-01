@@ -37,7 +37,7 @@ Choose a component, change its words, colours and speed, then copy one line and 
 
 ![The gallery](images/gallery.png)
 
-There are 115 components, 13 effects, 12 transitions, 9 filters, 18 colour palettes and 2,553 icons.
+There are 124 components, 13 effects, 12 transitions, 9 filters, 18 colour palettes and 2,553 icons.
 
 ![Some of the components](images/pieces.png)
 
