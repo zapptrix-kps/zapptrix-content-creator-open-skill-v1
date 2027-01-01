@@ -43,6 +43,13 @@ One page with every piece, effect, transition, icon, filter and tool, where the 
 
 Run `setup.mjs` at the start of the first project. Install only what this job needs, say how big it is, and wait for a yes. **If a command fails, or you cannot run commands on their computer, ask the user to run it**: one command at a time, in a code block, with what to paste back. `references/setup.md` has the words.
 
+## Where the skill lives, and removing it
+
+- The skill stays in your skills folder. **Never clone, copy or unpack its files into the user's working folder, a project folder, Desktop, Documents or Downloads.** Run its scripts from where it is. The one exception is the gallery HTML, which `open_gallery.mjs --downloads` may copy to Downloads.
+- A project gets only its own folders and files. Temporary files go in the system's temporary folder, and you remove them when done.
+- **If the user finds the skill's files among their own:** check the skill is also in your skills folder, list exactly what you would remove, and wait for a yes. Remove only what came with the skill, never their files.
+- **If they ask to remove or uninstall it:** list what goes and wait for a yes: the skill folder, `.content-creator` in their home folder (HyperFrames and the speech model) and the gallery copy in Downloads. Keep their video projects. Leave Node and ffmpeg unless they ask.
+
 ## A new video
 
 1. **Ask once how it is made**, unless they already said it:

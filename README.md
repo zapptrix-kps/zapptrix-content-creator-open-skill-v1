@@ -13,7 +13,7 @@ Free for personal and paid work. Created by **Khushal P Soonderji**, Zapptrix.
 Copy this, and paste it to your AI agent:
 
 ```
-Install the skill from https://github.com/zapptrix-kps/zapptrix-content-creator-open-skill-v1 for me. Read its README first, tell me what you will do, and then open the gallery.
+Install the skill from https://github.com/zapptrix-kps/zapptrix-content-creator-open-skill-v1 for me. Put it in your skills folder, not in my working folder. Read its README first, tell me what you will do, and then open the gallery.
 ```
 
 This works with agents that can run commands on your computer, such as Claude Code, Codex, Cursor and Gemini CLI.
@@ -37,7 +37,7 @@ Choose a component, change its words, colours and speed, then copy one line and 
 
 ![The gallery](images/gallery.png)
 
-There are 113 components, 13 effects, 12 transitions, 9 filters, 18 colour palettes and 2,553 icons.
+There are 114 components, 13 effects, 12 transitions, 9 filters, 18 colour palettes and 2,553 icons.
 
 ![Some of the components](images/pieces.png)
 
@@ -92,7 +92,15 @@ The kit is free. If it helps you, [follow @zapptrix on Instagram](https://www.in
 
 ## For AI agents
 
-If a user gave you this link, they want this skill on their own computer. Tell them what you will run, and wait for a yes.
+If a user gave you this link, they want this skill on their own computer. Tell them what you will run and which folder it goes into, and wait for a yes.
+
+**Keep the skill out of the user's folders.** The user should never find its files among their own.
+
+- Read this README online. Do not download the repository just to read it.
+- Clone, download or unpack it **only into your skills folder**. Never into the current working folder, a project folder, Desktop, Documents or Downloads.
+- Check where you are before you run anything. Always give the full destination path.
+- If you cannot write to your skills folder, stop and say so. Do not use another folder instead. If they only want the gallery, give them the one file, `gallery/zapptrix-content-creator-gallery-v1.html`.
+- If you had to fetch temporary files, put them in the system's temporary folder and remove them when you finish.
 
 This whole repository is the skill, with `SKILL.md` at the top. Clone it into the folder where you look for skills. For Claude Code:
 
@@ -106,7 +114,7 @@ For Codex, use `~/.agents/skills/` instead of `~/.claude/skills/`. Other agents 
 npx skills add zapptrix-kps/zapptrix-content-creator-open-skill-v1 --global --copy --agent AGENT
 ```
 
-`AGENT` is your own name there, such as `claude-code`, `codex`, `cursor` or `gemini-cli`. Without Git or Node, unpack the ZIP file from the `download` folder into your skills folder.
+`AGENT` is your own name there, such as `claude-code`, `codex`, `cursor` or `gemini-cli`. Never leave out `--global`: without it the files land in the current folder. Without Git or Node, unpack the ZIP file from the `download` folder into your skills folder.
 
 If you run in the cloud or in a sandbox, installing it there does not put it on the user's computer. Give them the steps, or the ZIP file.
 
@@ -118,6 +126,18 @@ Afterwards:
 4. Run `node scripts/open_gallery.mjs`.
 
 To update a cloned copy, run `git pull` in its folder.
+
+### Cleaning up and removing
+
+**A stray copy** (the skill's files in a working or project folder): check that the skill is also in your skills folder. Then list exactly what you would remove, and wait for a yes. Remove only files that came with the skill. Never remove a whole folder that also holds the user's own files.
+
+**Removing the skill**: list these, say what each one is, and wait for a yes.
+
+- The skill's folder in your skills folder.
+- The folder `.content-creator` in the user's home folder, if it is there. It holds HyperFrames and the speech model.
+- The gallery copy in Downloads, if there is one.
+
+Keep the user's video projects. Leave Node and ffmpeg unless they ask, because other programs may use them.
 
 ## Licence
 

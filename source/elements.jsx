@@ -342,3 +342,17 @@ export function Speedometer({ t, value = 78, label = "Viewer attention", low = "
 export function Pictogram({ t, count = 7, total = 10, text = "guests asked for seconds" }) { const N = Math.round(total); return (
   <div style={{...card,width:296,padding:24}}><div style={{display:"grid",gridTemplateColumns:`repeat(${Math.min(5,N)},1fr)`,gap:"10px 8px",justifyItems:"center"}}>{Array.from({length:N},(_,i) => { const p = settle((t-0.3-i*0.12)/0.5), hit = i < count; return <svg key={i} width="36" height="60" viewBox="0 0 36 60" style={{transform:`translateY(${hit?-4*Math.sin(p*Math.PI):0}px)`}} fill={hit?mix(tint(INK,14),P,p):tint(INK,14)}><circle cx="18" cy="10" r="9"/><path d="M4 33a11 11 0 0 1 11-11h6a11 11 0 0 1 11 11v10a4 4 0 0 1-4 4v9a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4v-9a4 4 0 0 1-4-4z"/></svg>; })}</div><div style={{marginTop:18,fontSize:17,lineHeight:"24px"}}><b style={{fontWeight:700}}>{Math.round(count)} in {N}</b> {text}</div></div>); }
 export { Art, Person };
+
+// A real month: the weekdays are worked out from the month and year. The dates arrive, then one is marked and named.
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+export function CalendarCard({ t, month = "March", year = 2027, day = 12, note = "Launch night" }) {
+  const m = Math.max(0, MONTHS.indexOf(month)), lead = (new Date(Date.UTC(year, m, 1)).getUTCDay() + 6) % 7, len = new Date(Date.UTC(year, m + 1, 0)).getUTCDate(), pick = Math.min(len, Math.max(1, Math.round(day)));
+  const r = "max(3px, calc(var(--r, 24px) - 16px))", q = back(clamp((t - 1.3) / 0.5)), grid = { display:"grid", gridTemplateColumns:"repeat(7,32px)", justifyContent:"space-between", justifyItems:"center", rowGap:4 };
+  return <div style={{...card,width:272,padding:16}}>
+    <div style={{...between,margin:"0 4px 12px"}}><b style={{...h3,fontSize:20}}>{month}</b><span style={{...LABEL,...num}}>{year}</span></div>
+    <div style={{...grid,...LABEL,marginBottom:4}}>{["M","T","W","T","F","S","S"].map((d,i) => <span key={i}>{d}</span>)}</div>
+    <div style={grid}>{Array.from({length:lead + len},(_,i) => { const d = i - lead + 1; if (d < 1) return <span key={i}/>; const hit = d === pick; return <span key={i} style={{position:"relative",width:32,height:32,display:"grid",placeItems:"center",fontWeight:hit?700:400,...num,...arrive(t,0.15+Math.floor(i/7)*0.08+(i%7)*0.02,8)}}>
+      {hit && <i style={{position:"absolute",inset:0,borderRadius:r,background:P,transform:`scale(${q})`,opacity:t<1.3?0:1}}/>}
+      <span style={{position:"relative",color:hit&&t>=1.45?on(P):"inherit"}}>{d}</span></span>; })}</div>
+    {note && <div style={{...row,gap:10,marginTop:12,padding:"10px 12px",borderRadius:r,background:tint(P,14),...arrive(t,1.75,12)}}><i style={{width:4,height:20,borderRadius:9,background:P,flex:"none"}}/><b style={{fontWeight:500,fontSize:15}}>{note}</b><span style={{...LABEL,marginLeft:"auto",whiteSpace:"nowrap",...num}}>{pick} {month.slice(0,3)}</span></div>}
+  </div>; }

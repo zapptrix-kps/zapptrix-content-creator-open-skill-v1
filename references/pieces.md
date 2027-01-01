@@ -64,6 +64,7 @@ Everything in the gallery, with the names to use in code. Made from the gallery'
 | C39 | Action Banner | A dark banner with one offer. | accent, surface, ink | `title` "Go further"; `note` "Your first week is free" |
 | C40 | Ring Summary | How the time was spent, as a ring. | primary, accent, lavender, surface, ink | `total` 1 to 999 (26); `unit` "hours"; *Part 1* `part1` "Filming"; *Part 2* `part2` "Editing"; *Part 3* `part3` "Planning" |
 | C41 | Habit Streak | A habit filling in day by day. | primary, surface, ink | `title` "15-day streak"; `month` "March"; `days` 1 to 28 (17) |
+| C114 | Calendar Card | A month with one date marked and named. For launches, deadlines and events. | primary, surface, ink | *Month* `month` "January" to "December" ("March"); `year` 2024 to 2035 (2027); *Marked day* `day` 1 to 31 (12); *Event* `note` "Launch night" |
 
 ## Layouts
 
