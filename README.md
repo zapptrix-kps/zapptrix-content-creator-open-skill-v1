@@ -33,13 +33,13 @@ This works with agents that can run commands on your computer, such as Claude Co
 
 ### A gallery to pick from
 
-Choose a piece, change its words, colours and speed, then copy one line and paste it to your agent.
+Choose a component, change its words, colours and speed, then copy one line and paste it to your agent.
 
 ![The gallery](images/gallery.png)
 
-There are 113 pieces, 13 effects, 12 transitions, 18 colour themes and 2,553 icons.
+There are 113 components, 13 effects, 12 transitions, 9 filters, 18 colour palettes and 2,553 icons.
 
-![Some of the pieces](images/pieces.png)
+![Some of the components](images/pieces.png)
 
 ### Subtitles from your voice
 

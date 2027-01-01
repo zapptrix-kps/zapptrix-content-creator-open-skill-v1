@@ -11,7 +11,8 @@ const out = want && nextFree(want), stop = (m) => { console.error(m); process.ex
 if (!fs.existsSync(page)) stop(`Not found: ${page}`); const web = preflight(path.dirname(path.resolve(page))); if (web.length) stop(`This page would load files from the internet. Put them in the project first:\n${web.join("\n")}`);
 if (o.audio && !fs.existsSync(o.audio)) stop(`Not found: ${o.audio}`);
 if (out && fs.existsSync(out)) stop(`Already there, nothing overwritten: ${out}`);
-const b = await open({ software: o.software }), done = async (m, code = 0) => { await b.close(); if (m) (code ? console.error : console.log)(m); process.exit(code); };
+const html = fs.readFileSync(page, "utf8"), side = (k, d) => +(html.match(new RegExp(`data-composition-id[^>]*\\bdata-${k}=["']?(\\d+)`))?.[1] ?? d); // the window has the size of the film
+const b = await open({ software: o.software, width: side("width", 1080), height: side("height", 1920) }), done = async (m, code = 0) => { await b.close(); if (m) (code ? console.error : console.log)(m); process.exit(code); };
 try {
   await b.before(`window.FILM_RENDER=${JSON.stringify(o.draft ? "draft" : "final")};window.__hf={buildReady:{}};window.filmFrame=async(t)=>{const w=[];dispatchEvent(new CustomEvent("hf-seek",{detail:{time:t,waitUntil:(p)=>w.push(p)}}));await Promise.all(w);await new Promise((r)=>requestAnimationFrame(()=>requestAnimationFrame(r)))}`);
   await b.go(pathToFileURL(path.resolve(page)).href); await b.run("document.fonts.ready.then(()=>Promise.all(Object.values(window.__hf.buildReady))).then(()=>1)"); if (b.errors.length) throw new Error(b.errors[0]);
