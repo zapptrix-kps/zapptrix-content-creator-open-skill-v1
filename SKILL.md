@@ -51,7 +51,7 @@ Run `setup.mjs` at the start of the first project. Install only what this job ne
    > 2. **HyperFrames**: a free video studio on your computer, with its own preview window. It runs offline, with its usage tracking blocked.
 
    They can switch at any time: both use the same page.
-2. `scaffold_project.mjs "<Topic>" --root <folder> --route in-chat|hyperframes`. Ask which folder. It makes the same folders every time and never touches an existing project.
+2. `scaffold_project.mjs "<Topic>" --folder <project folder> --route in-chat|hyperframes`. **The folder the user gives is the project:** `production`, `assets`, `build` and `renders` go straight inside it. Never add a folder of your own in between. If they gave none, ask which folder to use. Make a new one named `yyyymmdd - Topic` only if they ask you to choose. It never overwrites a file, and stops if the folder is already a project.
 3. **Ask for what is missing**, once, in one list: the script (or write it together), a voiceover, photos and clips, the look (`Set the look...` or a theme name) and the canvas.
 4. If there is a voiceover, make the subtitles first. Their word times drive the film.
 5. Write `production/SCREENPLAY.md`: each script line next to what is on screen. Show it and agree on it before you build.
