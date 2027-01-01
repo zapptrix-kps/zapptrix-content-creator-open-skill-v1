@@ -138,16 +138,29 @@ Everything in the gallery, with the names to use in code. Made from the gallery'
 
 ## Mockups
 
+**What is on the screen.** C73, C78, C79 and C115 take `screen`. When the user says what they want to see there, draw it yourself. Do not put their sentence on the screen.
+
+```js
+piece("C115", t, { screen: ({ t }) => h("div", { style: { position: "absolute", inset: 0, display: "grid", placeItems: "center", background: colour("accent") } }, piece("C114", t, { size: 1.8 })) })
+piece("C78", t, { screen: ({ t }) => h(Clip, { src: clip("assets/videos/demo.mp4"), t }) })
+```
+
+- `w` and `h` are the size of the screen: iPhone 348 x 756, Android 354 x 762, MacBook 1088 x 720, browser 1152 x 656. Other pieces fit on a phone at their normal size. On a MacBook or in a browser, use `size` 2 or more and text of 36 or larger, so it can be read on a phone.
+- Keep the top 64 clear on the phones and the top 48 clear on the MacBook, for the camera.
+- Move it from `t`, like everything else. The MacBook is open at about 1.2 s, so start after that.
+- It replaces the time, message, window and wallpaper of the mockup.
+
 | ID | Name | What it is | Palette colours | Settings |
 |---|---|---|---|---|
 | C72 | Terminal Window | A command and its results. | accent, surface | `command` "make video"; *Line 1* `line1` "Script ready"; *Line 2* `line2` "Captions added"; *Line 3* `line3` "Render done" |
-| C73 | Browser Window | A web page in a browser. Drop in a screenshot. | surface, ink | `address` "smalltable.example"; *Line 1* `line1` "Good"; *Line 2* `line2` "morning"; `picture` "hills" / "night" / "cup" / "blocks" ("hills") |
+| C73 | Browser Window | A web page in a browser. Say what is on the page, or use a screenshot. | surface, ink | *What is on the screen?* `screen`, a drawing (see above); `address` "smalltable.example"; *Line 1* `line1` "Good"; *Line 2* `line2` "morning"; `picture` "hills" / "night" / "cup" / "blocks" ("hills") |
 | C74 | Tweet Card | A single post with its likes climbing. | primary, surface | `name` "Maya Rao"; `handle` "@mayacooks"; `text` "Write the hook first. Then build the whole video around it."; `date` "9:41 AM, 12 Mar"; `likes` 0 to 999999 (1440); `face` 0 to 3 (0) |
 | C75 | Tweet Thread | A three-part thread, one post at a time. | surface | `name` "Maya Rao"; `reply` "Theo Lind"; *Post 1* `post1` "Three things I wish I knew sooner."; *Post 2* `post2` "Go on, we're listening."; *Post 3* `post3` "One: start before you feel ready." |
 | C76 | WhatsApp Chat | A chat with typing dots and read ticks, in light or dark. | none | *Mode* `theme` "light" / "dark" ("light"); `contact` "Riya"; *Message 1* `message1` "Did you post the new reel?"; *Message 2* `message2` "Just now 🎉"; *Message 3* `message3` "Loved the hook!"; `face` 0 to 3 (3) |
 | C77 | WhatsApp Notification | Two messages arriving on a lock screen. | surface | *Name 1* `name1` "Creator group"; *Message 1* `message1` "Arjun: the edit looks great 👏"; *Name 2* `name2` "Riya"; *Message 2* `message2` "Are we still on for the shoot?" |
-| C78 | iPhone Mockup | An iPhone. Put your clip on its screen. | pink | `time` "9:41"; `date` "Tuesday 12 March"; `sender` "Maya Rao"; `message` "New video is live"; `picture` "hills" / "night" / "cup" / "blocks" ("hills") |
-| C79 | Android Mockup | An Android phone. Put your clip on its screen. | accent, teal, blue | `picture` "hills" / "night" / "cup" / "blocks" ("night") |
+| C78 | iPhone Mockup | An iPhone. Say what is on its screen, or use your clip. | pink | *What is on the screen?* `screen`, a drawing (see above); `time` "9:41"; `date` "Tuesday 12 March"; `sender` "Maya Rao"; `message` "New video is live"; `picture` "hills" / "night" / "cup" / "blocks" ("hills") |
+| C79 | Android Mockup | An Android phone. Say what is on its screen, or use your clip. | accent, teal, blue | *What is on the screen?* `screen`, a drawing (see above); `picture` "hills" / "night" / "cup" / "blocks" ("night") |
+| C115 | MacBook Mockup | A MacBook that opens. Say what is on its screen, or use your clip. | lavender, primary | *What is on the screen?* `screen`, a drawing (see above); *Window title* `title` "Launch plan"; `time` "9:41"; *Wallpaper* `picture` "hills" / "night" / "cup" / "blocks" ("hills") |
 
 ## Overlays
 
