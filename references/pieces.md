@@ -25,7 +25,7 @@ Everything in the gallery, with the names to use in code. Made from the gallery'
 | C10 | Category Chips | Three topic pills, one active at a time. | surface, ink | *Option 1* `option1` "All"; *Option 2* `option2` "Recipes"; *Option 3* `option3` "Gear" |
 | C11 | Nav Bar | An app tab bar with a marker that travels. | primary, surface | none |
 | C12 | Avatar Stack | A crowd arriving, with a rising count. | surface | `count` 10 to 99999 (1248); `note` "watching now" |
-| C122 | Search Bar | A question typed into a search box, with suggestions. | primary, accent, surface | *Search* `query` "how to edit"; `suggestions` "how to edit a reel, how to edit on a phone, how to edit faster" |
+| C122 | Search Bar | A question typed into a search box. Suggestions drop down from the third letter. | primary, accent, surface | *Search* `query` "how to edit"; `suggestions` "how to edit a reel, how to edit on a phone, how to edit faster" |
 | C123 | File Upload | A file dropped in, uploaded and ticked off. | primary, accent, ink, surface | *File name* `file` "pasta-reel.mp4"; *Size in MB* `megabytes` 1 to 999 (48); `hint` "Drop your file here"; *When done* `doneLabel` "Uploaded" |
 
 ## Buttons
