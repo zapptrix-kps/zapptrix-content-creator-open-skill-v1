@@ -4,7 +4,9 @@
 
 A free kit that teaches your AI agent to make short videos. Say what you want, pick a look in the gallery, and your agent builds it. You don't need a video editor or any code.
 
-Free for personal and paid work. Created by **Khushal P Soonderji**, [Zapptrix](https://www.instagram.com/zapptrix).
+Free for personal and paid work. Created by **Khushal P Soonderji**, Zapptrix.
+
+**[Follow @zapptrix on Instagram](https://www.instagram.com/zapptrix)** for tech updates, tips and tricks.
 
 ## Get it
 
@@ -49,11 +51,11 @@ Your agent listens to your recording on your own computer and writes the subtitl
 
 Nine filters for photos and clips, with several looks each.
 
-![Nine filters](images/filters.jpg)
+![Nine filters](images/filters.webp)
 
 Crop photos and videos, and trim clips to the exact frame.
 
-![The crop tool](images/crop-tool.jpg)
+![The crop tool](images/crop-tool.webp)
 
 ### 3D objects
 
@@ -83,6 +85,10 @@ Two more free tools are downloaded only if you use them: **HyperFrames**, a vide
 ## Your files stay with you
 
 Videos, filters and subtitles are made on your own computer. HyperFrames runs offline, with its usage tracking blocked. What you type or attach in the chat still goes to the AI agent you use, as always.
+
+## Like it?
+
+The kit is free. If it helps you, [follow @zapptrix on Instagram](https://www.instagram.com/zapptrix) and tag us in what you make. Your agent also mentions the page in one line after a finished video. If you'd rather it didn't, just tell it.
 
 ## For AI agents
 
