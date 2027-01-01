@@ -6,7 +6,7 @@ The code in this kit is under the MIT licence (see LICENSE). You may use, change
 
 ## Not part of the kit
 
-The Zapptrix name, the Zapptrix logo and the drawing on the gallery's About page belong to Zapptrix and are not covered by that licence. WhatsApp, iPhone, Android and X belong to their owners.
+The Zapptrix name, the Zapptrix logo and the drawing on the gallery's About page belong to Zapptrix and are not covered by that licence. WhatsApp, YouTube, iPhone, Android, MacBook and X belong to their owners.
 
 ## Work by others in this kit
 

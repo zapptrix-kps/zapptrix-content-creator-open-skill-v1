@@ -3,9 +3,9 @@
 Everything in the gallery, with the names to use in code. Made from the gallery's own list, so it always matches.
 
 - `piece("C26", t, { title: "Album out now", size: 1.2 })`: give only the settings that change. A prompt uses the name in *italics*; code uses the `key`.
-- Also for every piece: `size` (the corners stay the same), `corner` (px), `palette: { primary: "#..." }`, `font`.
+- Also for every piece: `size` (the corners stay the same), `rotate` (degrees, clockwise; less than 0 turns it the other way; not for pieces that fill the frame), `corner` (px), `palette: { primary: "#..." }`, `font`.
 - "The palette's primary" in a prompt is `palette: { primary: ... }`. "Font colour" is `font`. "Background" belongs to the scene: `on`.
-- Loops last 4 seconds. **Fills the frame** means: no position, and give it `w` and `h`.
+- Loops last 4 seconds, except C76. **Fills the frame** means: no position, and give it `w` and `h`.
 - `effect("E01", t, { dir: "up", dur: .6 })` gives the styles for a box around the piece. Transitions go in `cuts`.
 - C96 Candlesticks: ask for real prices, the sample is invented. C49 Podcast Row: measure `levels` from the user's audio.
 
@@ -45,7 +45,7 @@ Everything in the gallery, with the names to use in code. Made from the gallery'
 |---|---|---|---|---|
 | C19 | Checklist | Three steps ticked off in order. | surface, ink | `title` "Before you post"; *Item 1* `item1` "Hook in two seconds"; *Item 2* `item2` "Captions on"; *Item 3* `item3` "Sources listed" |
 | C20 | Price Card | A plan with its price counting up. | primary, accent, surface, ink | `plan` "Creator"; `badge` "Popular"; `price` 0 to 999 (12); `per` "a month"; *Feature 1* `feature1` "Unlimited exports"; *Feature 2* `feature2` "120 templates"; `button` "Start free" |
-| C21 | Price Tag | A hanging tag that swings. | accent | `label` "Starter"; `price` "$29"; `note` "one payment"; `swing` 0 to 20 (5); `tie` "knot" / "bow" / "none" ("knot"); `thread` colour (automatic) |
+| C21 | Price Tag | A hanging tag that swings. | accent | `label` "Starter"; `price` "$29"; `note` "one payment"; `swing` 0 to 20 (5); `tie` "knot" / "bow" / "none" ("bow"); `thread` colour (automatic) |
 | C22 | Profile Row | A creator gaining one follower. | primary, surface, ink | `name` "Theo Lind"; `followers` 0 to 999999 (8412); `face` 0 to 3 (1) |
 | C23 | Toggle Card | A setting that lights up when switched on. | accent, surface, ink | `title` "Reminders"; *On note* `onNote` "Every weekday at 9"; *Off note* `offNote` "Off for now" |
 | C24 | Statement Card | One strong sentence, word by word. | blue, surface | `text` "Small steps add up to big work."; `name` "Sana Iqbal"; `face` 0 to 3 (3) |
@@ -66,7 +66,7 @@ Everything in the gallery, with the names to use in code. Made from the gallery'
 | C39 | Action Banner | A dark banner with one offer. | accent, surface, ink | `title` "Go further"; `note` "Your first week is free" |
 | C40 | Ring Summary | How the time was spent, as a ring. | primary, accent, lavender, surface, ink | `total` 1 to 999 (26); `unit` "hours"; *Part 1* `part1` "Filming"; *Part 2* `part2` "Editing"; *Part 3* `part3` "Planning" |
 | C41 | Habit Streak | A habit filling in day by day. | primary, surface, ink | `title` "15-day streak"; `month` "March"; `days` 1 to 28 (17) |
-| C114 | Calendar Card | A month with one date marked and named. For launches, deadlines and events. | primary, surface, ink | *Month* `month` "January" to "December" ("March"); `year` 2024 to 2035 (2027); *Marked day* `day` 1 to 31 (12); *Event* `note` "Launch night" |
+| C114 | Calendar Card | A month. One date is tapped and its event opens below. For launches, deadlines and events. | primary, surface, ink | *Month* `month` "January" to "December" ("March"); `year` 2024 to 2035 (2027); *Marked day* `day` 1 to 31 (12); *Event* `note` "Launch night" |
 | C118 | Countdown | Time left, ticking down once a second. For launches and sales. | primary, ink, surface | `title` "Doors open in"; `days` 0 to 99 (2); `hours` 0 to 23 (14); `minutes` 0 to 59 (30); `seconds` 0 to 59 (5) |
 | C121 | End Card | The last seconds of a video: a follow and what comes next. | primary, accent, ink, surface | `name` "Maya Rao"; `handle` "@mayacooks"; `button` "Follow"; *After the tap* `pressedLabel` "Following"; *Small line* `nextLabel` "Next video"; *What is next* `next` "Fresh pasta without a machine"; `face` 0 to 3 (0); in a film also `photo`, your own picture, 92 x 92 |
 
@@ -157,19 +157,34 @@ piece("C78", t, { screen: ({ t }) => h(Clip, { src: clip("assets/videos/demo.mp4
 - Move it from `t`, like everything else. The MacBook is open at about 1.2 s, so start after that.
 - It replaces the time, message, window and wallpaper of the mockup.
 
+**Posts and comments.** In `fill parent`, C74, C75 and C125 can show comments under the post or video. First see if the real comments can be read, from the link, a screenshot or the user. If so, give them as `commentList`, one a line: `"Theo: It works!\\nSana: Saving this."`. If there are none, leave `commentList` out: the comments are then off, and on C74 the text gets the room with the buttons at the bottom, and C125 shows its `description`. Never make comments up. The ones in the gallery are samples, and the kit does not show them. A long post scrolls by itself. Over 420 letters, C74 leaves the comments out. Set `verified` to "on" only when the real account has the tick.
+
+**An app's own colours.** C74 to C77 and C125 copy real apps, so their backgrounds, text, buttons, ticks and likes never follow the theme. The palette colours only the stand-in pictures. Do not recolour the rest. For a dark look, use `theme: "dark"` where there is one.
+
+**WhatsApp chat.** `chat` has one message a line, starting with `in:` or `out:`. It plays on its own clock, about 2 to 3 seconds a message, so give the scene enough time or play it faster with `t * 1.5`. In a film, `starts: [1.1, 3.4, 6]` sets the second each message begins, to match a voiceover. `photo` is a drawing for the contact's picture. The wallpaper is our own. For another background, the user gives a picture they may use: `wallpaper: asset("assets/images/chat.jpg")`.
+
+**Filling the parent.** C72, C73, C74, C75, C76, C116, C124 and C125 take `layout: "fill parent"`. They lose the card look and fill the whole frame, or the screen of a mockup. Put them straight in the scene or the screen, not inside `Put`. `size` is then the zoom of what is inside. `top` keeps room for the camera or an app's own buttons: 64 on the phones, 24 on the MacBook at `size` 2, and 96 on a full vertical frame.
+
+```js
+piece("C76", t, { layout: "fill parent" })
+piece("C78", t, { screen: ({ t }) => piece("C116", t, { layout: "fill parent", top: 64 }) })
+piece("C115", t, { screen: ({ t }) => piece("C124", t, { layout: "fill parent", size: 2, top: 24 }) })
+```
+
 | ID | Name | What it is | Palette colours | Settings |
 |---|---|---|---|---|
-| C72 | Terminal Window | A command and its results. | accent, surface | `command` "make video"; *Line 1* `line1` "Script ready"; *Line 2* `line2` "Captions added"; *Line 3* `line3` "Render done" |
-| C73 | Browser Window | A web page in a browser. Say what is on the page, or use a screenshot. | surface, ink | *What is on the screen?* `screen`, a drawing (see above); `address` "smalltable.example"; *Line 1* `line1` "Good"; *Line 2* `line2` "morning"; `picture` "hills" / "night" / "cup" / "blocks" ("hills") |
-| C74 | Tweet Card | A single post with its likes climbing. | primary, surface | `name` "Maya Rao"; `handle` "@mayacooks"; `text` "Write the hook first. Then build the whole video around it."; `date` "9:41 AM, 12 Mar"; `likes` 0 to 999999 (1440); `face` 0 to 3 (0) |
-| C75 | Tweet Thread | A three-part thread, one post at a time. | surface | `name` "Maya Rao"; `reply` "Theo Lind"; *Post 1* `post1` "Three things I wish I knew sooner."; *Post 2* `post2` "Go on, we're listening."; *Post 3* `post3` "One: start before you feel ready." |
-| C76 | WhatsApp Chat | A chat with typing dots and read ticks, in light or dark. | none | *Mode* `theme` "light" / "dark" ("light"); `contact` "Riya"; *Message 1* `message1` "Did you post the new reel?"; *Message 2* `message2` "Just now 🎉"; *Message 3* `message3` "Loved the hook!"; `face` 0 to 3 (3) |
-| C77 | WhatsApp Notification | Two messages arriving on a lock screen. | surface | *Name 1* `name1` "Creator group"; *Message 1* `message1` "Arjun: the edit looks great 👏"; *Name 2* `name2` "Riya"; *Message 2* `message2` "Are we still on for the shoot?" |
+| C72 | Terminal Window | A command and its results. | accent, surface | `layout` "card" / "fill parent" ("card"); *Space at the top* `top` 0 to 160 (0); `command` "make video"; *Line 1* `line1` "Script ready"; *Line 2* `line2` "Captions added"; *Line 3* `line3` "Render done" |
+| C73 | Browser Window | A web page in a browser. Say what is on the page, or use a screenshot. | surface, ink | `layout` "card" / "fill parent" ("card"); *Space at the top* `top` 0 to 160 (0); *What is on the screen?* `screen`, a drawing (see above); `address` "smalltable.example"; *Line 1* `line1` "Good"; *Line 2* `line2` "morning"; `picture` "hills" / "night" / "cup" / "blocks" ("hills") |
+| C74 | Tweet Card | A post with its counts climbing. In fill parent it can show the comments too. | accent, blue, teal, lavender, pink (pictures only) | `layout` "card" / "fill parent" ("card"); *Space at the top* `top` 0 to 160 (0); `comments` "on" / "off" ("on"); *Comments, one a line* `commentList`, real comments only, see above; *Mode* `theme` "light" / "dark" ("light"); `name` "Maya Rao"; `handle` "@mayacooks"; *Verified tick* `verified` "on" / "off" ("on"); `text` "Write the hook first. Then build the whole video around it."; `date` "9:41 AM, 12 Mar"; `replies` 0 to 9999 (48); `reposts` 0 to 9999 (132); `likes` 0 to 999999 (1440); `face` 0 to 3 (0); in a film also `photo` and `picture`, your own pictures |
+| C75 | Tweet Thread | A three-part thread, one post at a time. In fill parent it can show the comments too. | accent, blue, teal, lavender, pink, primary (pictures only) | `layout` "card" / "fill parent" ("card"); *Space at the top* `top` 0 to 160 (0); `comments` "on" / "off" ("on"); *Comments, one a line* `commentList`, real comments only, see above; *Mode* `theme` "light" / "dark" ("light"); `name` "Maya Rao"; *Verified tick* `verified` "on" / "off" ("on"); `reply` "Theo Lind"; `post1` "Three things I wish I knew sooner."; `post2` "Go on, we're listening."; `post3` "One: start before you feel ready." |
+| C76 | WhatsApp Chat | A whole chat. Messages are typed, sent and read, and the list moves up. See above. | lavender (pictures only) | `layout` "card" / "fill parent" ("card"); *Space at the top* `top` 0 to 160 (0); *Mode* `theme` "light" / "dark" ("light"); `contact` "Riya"; `status` "online"; *Chat, one message a line* `chat` "in: Did you post the new reel?\nout: Just now 🎉 Go and have a look\nin: Loved the hook!\nout: Thank you! Part two is on Friday."; in a film also `photo`, `wallpaper` and `starts` |
+| C77 | WhatsApp Notification | Two messages arriving on a lock screen. | teal, primary, pink (pictures only) | *Name 1* `name1` "Creator group"; *Message 1* `message1` "Arjun: the edit looks great 👏"; *Name 2* `name2` "Riya"; *Message 2* `message2` "Are we still on for the shoot?" |
 | C78 | iPhone Mockup | An iPhone. Say what is on its screen, or use your clip. | pink | *What is on the screen?* `screen`, a drawing (see above); `time` "9:41"; `date` "Tuesday 12 March"; `sender` "Maya Rao"; `message` "New video is live"; `picture` "hills" / "night" / "cup" / "blocks" ("hills") |
 | C79 | Android Mockup | An Android phone. Say what is on its screen, or use your clip. | accent, teal, blue | *What is on the screen?* `screen`, a drawing (see above); `picture` "hills" / "night" / "cup" / "blocks" ("night") |
-| C115 | MacBook Mockup | A MacBook that opens. Say what is on its screen, or use your clip. | lavender, primary | *What is on the screen?* `screen`, a drawing (see above); *Window title* `title` "Launch plan"; `time` "9:41"; *Wallpaper* `picture` "hills" / "night" / "cup" / "blocks" ("hills") |
-| C116 | AI Chat Window | A chat with an AI assistant. The answer streams in. | primary, ink, surface | `name` "Assistant"; *Question* `prompt` "Plan a reel about pasta"; *Answer* `reply` "Here is a simple plan. Open on the sauce, cook in three cuts, then end on the first bite." |
-| C124 | Code Editor | Code typed line by line, in colour. | surface | *File name* `file` "reel.js"; `code` "// Pick the best shot\nconst clips = load(\"pasta\");\nconst best = clips.sort(byLight);\n\nexport function reel() {\n  return cut(best, 15);\n}" |
+| C115 | MacBook Mockup | A MacBook laptop that opens. Say what is on its screen, or use your clip. | lavender, primary | *What is on the screen?* `screen`, a drawing (see above); *Window title* `title` "Launch plan"; `time` "9:41"; *Wallpaper* `picture` "hills" / "night" / "cup" / "blocks" ("hills") |
+| C116 | AI Chat Window | A chat with an AI assistant. The answer streams in. | primary, ink, surface | `layout` "card" / "fill parent" ("card"); *Space at the top* `top` 0 to 160 (0); `name` "Assistant"; *Question* `prompt` "Plan a reel about pasta"; *Answer* `reply` "Here is a simple plan. Open on the sauce, cook in three cuts, then end on the first bite." |
+| C124 | Code Editor | Code typed line by line, in colour. | surface | `layout` "card" / "fill parent" ("card"); *Space at the top* `top` 0 to 160 (0); *File name* `file` "reel.js"; `code` "// Pick the best shot\nconst clips = load(\"pasta\");\nconst best = clips.sort(byLight);\n\nexport function reel() {\n  return cut(best, 15);\n}" |
+| C125 | YouTube Video | A YouTube video page: it plays, gets a subscribe and a like. In fill parent it can show the comments too. | primary, lavender, teal, blue, pink, accent (pictures only) | `layout` "card" / "fill parent" ("card"); *Space at the top* `top` 0 to 160 (0); `comments` "on" / "off" ("on"); *Comments, one a line* `commentList`, real comments only, see above; *Mode* `theme` "light" / "dark" ("light"); *What is in the video?* `screen`, a drawing or a clip, as for the mockups; `title` "Fresh pasta in three minutes"; `channel` "Maya Cooks"; *Verified tick* `verified` "on" / "off" ("on"); `subscribers` "84K subscribers"; `views` "12K views"; `date` "2 days ago"; `likes` "3.1K"; `length` "3:04"; `description` "No machine, no stress. Flour, eggs and a rolling pin. The full recipe is in the first comment."; `picture` "hills" / "night" / "cup" / "blocks" ("hills"); in a film also `photo`, the channel's picture |
 
 ## Overlays
 
